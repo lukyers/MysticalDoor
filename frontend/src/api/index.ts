@@ -183,8 +183,15 @@ export const qmdjApi = {
     api.get<unknown, PatternInfo[]>('/qmdj/patterns'),
 
   /** 九宫格排盘: 按日期和时辰 */
-  fetchQmdjPan: (date: string, hour?: number) =>
-    api.post<unknown, QmdjPanData>('/qmdj/pan', { date, hour }),
+  fetchQmdjPan: (date: string, hour?: number) => {
+    const d = new Date(date)
+    return api.post<unknown, QmdjPanData>('/qmdj/pan', {
+      year: d.getFullYear(),
+      month: d.getMonth() + 1,
+      day: d.getDate(),
+      hour: hour ?? 10,
+    })
+  },
 }
 
 // ========== 股票 API ==========
