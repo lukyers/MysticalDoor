@@ -439,7 +439,7 @@ def _check_special_patterns(pan: QMDJPan) -> list[Pattern]:
         results.append(Pattern(
             name="伏吟",
             pattern_type="凶",
-            palace=0,  # 全局格局
+            palace=5,  # 全局格局，用中宫表示
             description="天盘与地盘天干完全相同，百事不宜，宜守不宜攻",
             elements={"type": "全局格局"},
         ))
@@ -459,7 +459,7 @@ def _check_special_patterns(pan: QMDJPan) -> list[Pattern]:
         results.append(Pattern(
             name="反吟",
             pattern_type="凶",
-            palace=0,  # 全局格局
+            palace=5,  # 全局格局，用中宫表示
             description="天盘与地盘天干完全对冲，事反复无常",
             elements={"type": "全局格局"},
         ))

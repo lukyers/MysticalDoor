@@ -267,17 +267,16 @@ def get_current_jieqi(year: int, month: int, day: int) -> str:
     """
     d = (month, day)
 
-    # 构建完整的节气日期表（含冬至在年末的特殊处理）
-    # 从冬至开始（上年12月22日左右）到本年大雪结束
+    # 构建完整的节气日期表，按日期排序（从小到大）
+    # 冬至在12月22日左右，跨年处理
     jieqi_dates: list[tuple[str, tuple[int, int]]] = []
 
-    # 上一年的冬至（12月22日左右），属于阳遁
-    jieqi_dates.append(("冬至", (12, 22)))
-
-    # 本年的节气（从小寒到大雪）
+    # 本年的节气（从小寒到大雪），再追加冬至
     for jq in JIE_QI_TABLE:
         if jq.name != "冬至":
             jieqi_dates.append((jq.name, (jq.month, jq.day)))
+    # 冬至排在最后（12月22日）
+    jieqi_dates.append(("冬至", (12, 22)))
 
     # 在节气表中找到当前日期所在的节气
     # 从后往前查找第一个 日期 <= 当前日期 的节气

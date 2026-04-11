@@ -430,7 +430,7 @@ class TestPatterns:
             palaces = {}
 
         return QMDJPan(
-            datetime=datetime(2024, 1, 10, 10, 0),
+            pan_datetime=datetime(2024, 1, 10, 10, 0),
             ju_type=ju_type,
             ju_number=ju_number,
             zhi_fu="天蓬",
@@ -823,7 +823,7 @@ class TestModels:
 
         # 有效盘面
         p = QMDJPan(
-            datetime=datetime(2024, 1, 10, 10),
+            pan_datetime=datetime(2024, 1, 10, 10),
             ju_type="阳遁",
             ju_number=1,
             zhi_fu="天蓬",
@@ -834,7 +834,7 @@ class TestModels:
         # 无效局类型
         with pytest.raises(Exception):
             QMDJPan(
-                datetime=datetime(2024, 1, 10, 10),
+                pan_datetime=datetime(2024, 1, 10, 10),
                 ju_type="中遁",
                 ju_number=1,
                 zhi_fu="天蓬",
@@ -844,7 +844,7 @@ class TestModels:
         # 无效局数
         with pytest.raises(Exception):
             QMDJPan(
-                datetime=datetime(2024, 1, 10, 10),
+                pan_datetime=datetime(2024, 1, 10, 10),
                 ju_type="阳遁",
                 ju_number=0,
                 zhi_fu="天蓬",
@@ -857,7 +857,7 @@ class TestModels:
 
         pi = PalaceInfo(position=1, heaven_stem="戊", earth_stem="己", gua_name="坎")
         p = QMDJPan(
-            datetime=datetime(2024, 1, 10, 10),
+            pan_datetime=datetime(2024, 1, 10, 10),
             ju_type="阳遁",
             ju_number=1,
             zhi_fu="天蓬",
@@ -878,7 +878,7 @@ class TestModels:
             Pattern(name="青龙逃走", pattern_type="凶", palace=3),
         ]
         p = QMDJPan(
-            datetime=datetime(2024, 1, 10, 10),
+            pan_datetime=datetime(2024, 1, 10, 10),
             ju_type="阳遁",
             ju_number=1,
             zhi_fu="天蓬",

@@ -95,18 +95,22 @@ def arrange_doors(
     Returns
     -------
     dict[int, str]
-        {宫位: 门名}，不含 5 宫（中 5 寄坤 2）。
+        {宫位: 门名}，8 个有效宫位（不含中 5）。
     """
-    seq = LUO_SHU_FORWARD if is_yang else LUO_SHU_BACKWARD
+    # 有效宫位序列（排除中 5 宫）
+    if is_yang:
+        eff_seq = [1, 2, 3, 4, 6, 7, 8, 9]
+    else:
+        eff_seq = [9, 8, 7, 6, 4, 3, 2, 1]
 
     # 值使门在 DOOR_ORDER 中的起始索引
     start_door_idx = _get_door_start_index(zhi_shi)
 
-    # 值使门落到 zhi_shi_palace 宫
+    # 值使门落到目标宫（中 5 寄坤 2）
     target_palace = _adjust_palace(zhi_shi_palace)
 
-    # 在 seq 中找到 target_palace 的索引
-    target_idx = seq.index(target_palace)
+    # 在有效宫位序列中找到目标宫的索引
+    target_idx = eff_seq.index(target_palace)
 
     result: dict[int, str] = {}
 
@@ -114,17 +118,10 @@ def arrange_doors(
         # 该门相对于值使门的偏移
         door_offset = (i - start_door_idx) % len(DOOR_ORDER)
 
-        if is_yang:
-            pos_idx = (target_idx + door_offset) % 9
-        else:
-            pos_idx = (target_idx - door_offset) % 9
+        # 在 8 个有效宫位中循环
+        pos_idx = (target_idx + door_offset) % 8
 
-        raw_palace = seq[pos_idx]
-        palace = _adjust_palace(raw_palace)
-
-        if palace in result:
-            result[palace] = result[palace] + "/" + door
-        else:
-            result[palace] = door
+        palace = eff_seq[pos_idx]
+        result[palace] = door
 
     return result
