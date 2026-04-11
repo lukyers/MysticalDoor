@@ -15,10 +15,15 @@ api.interceptors.request.use(
   }
 )
 
-// 响应拦截器
+// 响应拦截器：自动解包 { success, message, data } 结构
 api.interceptors.response.use(
   (response) => {
-    return response.data
+    const d = response.data
+    // 如果后端返回了统一包装格式，解包到 data 层
+    if (d && typeof d === 'object' && 'success' in d && 'data' in d) {
+      return d.data
+    }
+    return d
   },
   (error) => {
     const message = error.response?.data?.detail || error.message || '请求失败'
@@ -144,19 +149,21 @@ export interface QmdjPattern {
 
 /** 九宫格盘面完整数据 */
 export interface QmdjPanData {
+  pan_datetime?: string
   ju_type: string
   ju_number: number
   zhi_fu: string
   zhi_shi: string
   jieqi: string
   yuan: string
+  xun_shou?: string
   si_zhu?: {
-    year_pillar: QmdjPillar
-    month_pillar: QmdjPillar
-    day_pillar: QmdjPillar
-    hour_pillar: QmdjPillar
+    year: QmdjPillar
+    month: QmdjPillar
+    day: QmdjPillar
+    hour: QmdjPillar
   }
-  palaces: Record<number, PalaceData>
+  palaces: Record<string, PalaceData>  // 后端返回 string key
   patterns: QmdjPattern[]
 }
 

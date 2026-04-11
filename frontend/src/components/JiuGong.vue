@@ -74,7 +74,14 @@ function getPalaceClass(palaceNum: number): Record<string, boolean> {
   }
 }
 
-// 格式化四柱显示
+// 将 string key palaces 转为 number key
+const palaces = computed(() => {
+  const result: Record<number, import('../api').PalaceData> = {}
+  for (const [key, val] of Object.entries(props.panData.palaces)) {
+    result[Number(key)] = val
+  }
+  return result
+})
 function formatPillar(pillar?: { stem: string; branch: string }): string {
   if (!pillar) return ''
   return `${pillar.stem}${pillar.branch}`
@@ -84,10 +91,10 @@ const siZhuDisplay = computed(() => {
   if (!props.panData.si_zhu) return null
   const sz = props.panData.si_zhu
   return {
-    year: formatPillar(sz.year_pillar),
-    month: formatPillar(sz.month_pillar),
-    day: formatPillar(sz.day_pillar),
-    hour: formatPillar(sz.hour_pillar),
+    year: formatPillar(sz.year),
+    month: formatPillar(sz.month),
+    day: formatPillar(sz.day),
+    hour: formatPillar(sz.hour),
   }
 })
 </script>
@@ -138,7 +145,7 @@ const siZhuDisplay = computed(() => {
             @click="emit('select-palace', palaceNum)"
           >
             <!-- 普通1-9宫 -->
-            <template v-if="palaceNum !== 5 && panData.palaces[palaceNum]">
+            <template v-if="palaceNum !== 5 && palaces[palaceNum]">
               <div class="palace-inner">
                 <!-- 卦名和方位 -->
                 <div class="palace-header">
@@ -148,28 +155,28 @@ const siZhuDisplay = computed(() => {
 
                 <!-- 八神 -->
                 <div class="deity-row">
-                  <span class="deity-text">{{ panData.palaces[palaceNum].deity }}</span>
+                  <span class="deity-text">{{ palaces[palaceNum].deity }}</span>
                 </div>
 
                 <!-- 天盘天干 -->
                 <div class="heaven-stem-row">
-                  <span class="heaven-stem">{{ panData.palaces[palaceNum].heaven_stem }}</span>
+                  <span class="heaven-stem">{{ palaces[palaceNum].heaven_stem }}</span>
                 </div>
 
                 <!-- 九星 -->
                 <div class="star-row">
-                  <span class="star-text">{{ panData.palaces[palaceNum].star }}</span>
+                  <span class="star-text">{{ palaces[palaceNum].star }}</span>
                 </div>
 
                 <!-- 地盘天干 -->
                 <div class="earth-stem-row">
-                  <span class="earth-stem">{{ panData.palaces[palaceNum].earth_stem }}</span>
+                  <span class="earth-stem">{{ palaces[palaceNum].earth_stem }}</span>
                 </div>
 
                 <!-- 八门 -->
                 <div class="door-row">
-                  <span :class="['door-text', getDoorClass(panData.palaces[palaceNum].door)]">
-                    {{ panData.palaces[palaceNum].door }}门
+                  <span :class="['door-text', getDoorClass(palaces[palaceNum].door)]">
+                    {{ palaces[palaceNum].door }}门
                   </span>
                 </div>
 

@@ -106,10 +106,10 @@ function getDemoData(): QmdjPanData {
     jieqi: '清明',
     yuan: '上',
     si_zhu: {
-      year_pillar: { stem: '甲', branch: '辰' },
-      month_pillar: { stem: '戊', branch: '辰' },
-      day_pillar: { stem: '丙', branch: '寅' },
-      hour_pillar: { stem: '壬', branch: '辰' },
+      year: { stem: '甲', branch: '辰' },
+      month: { stem: '戊', branch: '辰' },
+      day: { stem: '丙', branch: '寅' },
+      hour: { stem: '壬', branch: '辰' },
     },
     palaces: {
       1: { position: 1, heaven_stem: '庚', earth_stem: '丙', door: '休', star: '天蓬', deity: '值符', gua_name: '坎' },
